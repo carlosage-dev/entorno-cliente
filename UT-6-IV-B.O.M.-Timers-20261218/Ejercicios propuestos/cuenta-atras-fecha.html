@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    </style>
+</head>
+<body>
+    <h1>RELOJ</h1>
+    <form action="" name="formulario">
+        <input type="text" name="hora" disabled> :
+        <input type="text" name="min" disabled> :
+        <input type="text" name="seg" disabled>
+    </form>
+
+    <input type="date" id="fechaElegir"><br>
+    <button type="button" onclick="verCuenta()" value="COMPROBAR">COMPROBAR</button><br>
+    <textarea name="" id="resu"></textarea>
+
+    <script>
+        
+        let tiempo;
+
+        tiempo = window.setInterval(acontar,500)
+
+        function acontar(){
+            let objetoDate = new Date();
+        let hora = objetoDate.getHours();
+        let minutos = objetoDate.getMinutes();
+        let segundos = objetoDate.getSeconds();
+        let tiempo;
+
+        document.getElementsByName("hora")[0].value = hora;
+        document.getElementsByName("min")[0].value = minutos;
+        document.getElementsByName("seg")[0].value = segundos;
+
+            
+        }
+
+        
+
+        function verCuenta(){
+            let fechaSeleccionada = document.getElementById("fechaElegir").value;
+            let fechaActual = new Date();
+            document.getElementById("resu").value = fechaSeleccionada;
+            let fechaDiferencia=fechaSeleccionada.getTime() + fechaActual.getTime();
+        }
+
+
+
+
+
+
+    </script>
+</body>
+</html>

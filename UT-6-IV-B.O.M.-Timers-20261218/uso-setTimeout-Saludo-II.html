@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uso-setTimeOut</title>
+</head>
+<body onload="activartemporizador()">
+    <label for="">DATOS:</label><br><br><textarea name="" id="caja"></textarea><br><br>
+    <input type="button" onclick="eliminarsaludo()" value="ElimarSaludo">
+
+    <script>
+        let IDtemporizador;
+        function activartemporizador(){
+            IDtemporizador=setTimeout(saludo, 2000);
+        }
+        function saludo(){
+            document.getElementById("caja").value="Buenos días 2DAW";
+        }
+        function eliminarsaludo(){
+            clearTimeout(IDtemporizador);
+        }
+    </script>
+</body>
+</html>
